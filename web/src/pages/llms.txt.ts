@@ -91,7 +91,7 @@ ${lines.join("\n")}
 
 ## Head to head
 
-Pairs of companies with at least ${RULES.MIN_PAGES_FOR_RANKING} compare pages between them, or pages both ways. Only pages aimed at that one company count.
+Pairs of companies with at least ${RULES.MIN_PAGES_FOR_RANKING} compare pages between them, or pages both ways. Only pages comparing the publisher with that one company count: "Airtable vs Notion" on ClickUp's site isn't ClickUp vs Notion.
 
 ${head.join("\n")}
 `
