@@ -278,7 +278,7 @@ export function pairNumbersOf(pair: Pair): string {
     .filter(side => side.perPage !== null)
     .map(({ who, whom, pages, perPage }) =>
       pages.length === 1
-        ? `${who.company}’s page about ${whom.company} raises ${redFlags(Number(perPage?.toFixed(0)))} of our five.`
+        ? `${who.company}’s page about ${whom.company} raises ${perPage ? `${perPage.toFixed(0)} of our five red flags` : "none of our five red flags"}.`
         : `${who.company}’s ${fmt(pages.length)} pages about ${whom.company} raise ${perPage?.toFixed(1)} of our five red flags per page.`
     )
     .join(" ")
@@ -289,36 +289,48 @@ export function pairSummaryOf(pair: Pair): string {
   return `${pairVerdictOf(pair)} ${pairNumbersOf(pair)}`
 }
 
-/** "We score the pages, not the products.", and that Whimsical made the index when it is one side. */
+/** How the pages are scored, that the products aren't, and that Whimsical made the index when it is one side. */
 export function pairNoteOf(pair: Pair): string {
   const maker = [pair.a, pair.b].find(c => c.slug === MADE_BY)
-  return `We score the pages, not the products.${maker ? ` ${maker.company} made The Bias Index and is scored by the same rules.` : ""}`
+  return `Each page is scored on five yes/no questions; every yes is a red flag. We score the pages, not the products.${maker ? ` ${maker.company} made The Bias Index and is scored by the same rules.` : ""}`
 }
 
-/** How many pages give the most common five answers, when that's most of them (at least 3, half or more): pages
- * stamped from one template. Null otherwise. */
+/** How many pages give the most common five answers, when a side has many pages (10 or more), most of them give
+ * the same answers and those answers include a red flag: pages stamped from one template. Null otherwise. */
 export function sameAnswersOf(pages: Page[]): number | null {
   const counts = new Map<string, number>()
   for (const p of pages) {
+    if (!p.answers.includes("flag")) continue
     const key = p.answers.join(" ")
     counts.set(key, (counts.get(key) ?? 0) + 1)
   }
   const top = Math.max(0, ...counts.values())
-  return top >= 3 && top * 2 >= pages.length ? top : null
+  return pages.length >= 10 && top * 2 >= pages.length ? top : null
 }
 
 /** The one thing a buyer can check on a vendor's page: does it admit anything its own product can't do? From
  * question 3 ("Admits no weakness"), which is about the publisher, so it holds whichever rival the page is about.
- * Only clear passes count; an unclear answer isn't an admission. */
+ * An unclear answer is neither: the sentence only claims what the answers say. */
 export function admitsWeaknessOf({ who, pages }: PairSide): string {
   const admits = pages.filter(p => p.answers[2] === "ok").length
+  const unclear = pages.filter(p => p.answers[2] === "unclear").length
   const A = who.company
-  if (pages.length === 1)
-    return `${A}’s page ${admits ? "admits something" : "admits nothing"} ${A} can’t do.`
-  if (admits === 0) return `None of ${A}’s ${fmt(pages.length)} pages admit anything ${A} can’t do.`
-  if (admits === pages.length)
-    return `All ${fmt(pages.length)} of ${A}’s pages admit something ${A} can’t do.`
-  return `${admits * 2 < pages.length ? "Only " : ""}${fmt(admits)} of ${A}’s ${fmt(pages.length)} pages ${admits === 1 ? "admits" : "admit"} something ${A} can’t do.`
+  const n = pages.length
+  if (n === 1) {
+    if (admits) return `${A}’s page admits something ${A} can’t do.`
+    return unclear
+      ? `${A}’s page doesn’t clearly admit anything ${A} can’t do.`
+      : `${A}’s page admits nothing ${A} can’t do.`
+  }
+  if (admits === n)
+    return `${n === 2 ? "Both" : `All ${fmt(n)}`} of ${A}’s pages admit something ${A} can’t do.`
+  if (admits === 0)
+    return unclear
+      ? `None of ${A}’s ${fmt(n)} pages clearly admits anything ${A} can’t do.`
+      : `None of ${A}’s ${fmt(n)} pages admit anything ${A} can’t do.`
+  // "Only" says the others don't, so not when some answers are unclear.
+  const only = !unclear && admits * 2 < n ? "Only " : ""
+  return `${only}${fmt(admits)} of ${A}’s ${fmt(n)} pages ${admits === 1 ? "admits" : "admit"} something ${A} can’t do.`
 }
 
 /** Machine-readable pair, served as /<a>/vs/<b>.json. */

@@ -148,9 +148,11 @@ infographics - Venngage") and products not in `product_names`.
 Two companies that write about each other get a page of their own, `/<domain>/vs/<domain>` (`/lucid.co/vs/miro.com`):
 each one's compare pages about the other, side by side.
 
-- **Which pages:** a compare page counts for the pair when it is aimed at that one company. ClickUp's "Airtable vs
-  Notion" is aimed at Airtable too, so it counts on Notion's page under "Everyone against", but not on ClickUp vs
-  Notion.
+- **Which pages:** a compare page counts for the pair when it compares its publisher with that one company: it is aimed
+  at that company alone, and every "vs" in its title or address names the publisher. ClickUp's "Airtable vs Notion"
+  (aimed at Airtable too) and "Slack vs Discord" (Slack against something else) count on the company page under
+  "Everyone against", but not on ClickUp vs Notion or ClickUp vs Slack. "Slack alternatives" pages have no "vs" and
+  count.
 - **Which pairs:** at least 3 compare pages between them, as for ranking a company, or at least one page each way.
   Below that, a pair page would be one vendor page with nothing to set it against.
 - **One page per pair:** the companies are in alphabetical order; the other order (`/miro.com/vs/lucid.co`)
@@ -159,10 +161,12 @@ each one's compare pages about the other, side by side.
   more fairly; a smaller gap isn't called, because with one to three pages a side it is noise. Otherwise both are
   fair (1 red flag per page or fewer each), neither is, or they write about each other about as fairly. "Fair" on a
   pair page is about those pages only: a company is a fair player only across 3 or more of all its compare pages.
-- **"Admits something it can't do"** is question 3 ("Admits no weakness") read the other way round, counting clear
-  passes only. It is about the publisher's own product, so it holds whichever rival a page is about; question 2 isn't
-  used there, because an "alternatives" page may say when another tool, not the pair's other company, is the better
-  choice.
+- **"Admits something it can't do"** is question 3 ("Admits no weakness") read the other way round. It is about the
+  publisher's own product, so it holds whichever rival a page is about; question 2 isn't used there, because an
+  "alternatives" page may say when another tool, not the pair's other company, is the better choice. Unclear answers
+  are counted as neither ("doesn't clearly admit").
+- **"n of them with exactly the same red flags"** appears when a side has 10 pages or more and at least half give the
+  same answers, including a red flag: pages made from one template.
 - **We score the pages, not the products:** a pair page never says which tool is better.
 
 ## How reliable is it

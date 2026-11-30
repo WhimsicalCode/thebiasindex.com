@@ -364,8 +364,11 @@ export type Pair = {
 }
 
 /** Every pair with a page: at least 3 compare pages between them (as for ranking a company), or pages both ways.
- * Most pages first. Only pages aimed at that one company count: ClickUp's "Airtable vs Notion" is about Airtable too,
- * so it is one of ClickUp's pages about Notion on Notion's page, but not on ClickUp vs Notion. */
+ * Most pages first. A page counts for a pair when it compares its publisher with that one company:
+ * - aimed at it alone: ClickUp's "Airtable vs Notion" is about Airtable too;
+ * - every "vs" in its title or address names the publisher: ClickUp's "Slack vs Discord" and "Slack vs Email" compare
+ *   Slack with something else. "Slack alternatives" pages have no "vs" and count.
+ * Both kinds still count on the company page, under "Everyone against". */
 export function pairs(): Pair[] {
   return cached("pairs", queryPairs)
 }
@@ -378,9 +381,10 @@ function queryPairs(): Pair[] {
   const bySlug = new Map(companies().map(c => [c.slug, c]))
   const rows = open()
     .prepare(
-      `select m.company_slug as publisher, m.mentioned_slug as mentioned, pages.url, pages.title, pages.page_type,
+      `select m.company_slug as publisher, m.mentioned_slug as mentioned, c.product_names, pages.url, pages.title,
+         pages.page_type,
          pages.score, pages.unclear, pages.skip_reason, ${QUESTIONS.map(q => `pages.${q.key}`).join(", ")}
-       from mentions m join pages on pages.url = m.url
+       from mentions m join pages on pages.url = m.url join companies c on c.slug = m.company_slug
        where m.kind = 'about' and pages.page_type = 'competitor_comparison' and pages.${currentPagesWhere()}
          and not exists (select 1 from mentions other where other.url = m.url and other.kind = 'about'
                          and other.mentioned_slug <> m.mentioned_slug)
@@ -392,6 +396,12 @@ function queryPairs(): Pair[] {
     const publisher = bySlug.get(String(row.publisher))
     const mentioned = bySlug.get(String(row.mentioned))
     if (!publisher || !mentioned) continue
+    const names = [
+      ...(JSON.parse(String(row.product_names ?? "[]")) as string[]),
+      publisher.company,
+      publisher.slug.split(".")[0],
+    ]
+    if (!vsNames(String(row.url), row.title ? String(row.title) : "", names)) continue
     const [a, b] = inNameOrder(publisher, mentioned)
     const key = `${a.slug} ${b.slug}`
     const pair = byPair.get(key) ?? { a, b, aOnB: [], bOnA: [] }
@@ -404,6 +414,20 @@ function queryPairs(): Pair[] {
       pair => total(pair) >= MIN_PAGES_FOR_RANKING || (pair.aOnB.length > 0 && pair.bOnA.length > 0)
     )
     .sort((x, y) => total(y) - total(x) || pairPath(x).localeCompare(pairPath(y)))
+}
+
+const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "")
+const VS = /(^|[^a-z0-9])(vs|versus|v)([^a-z0-9]|$)/i
+// Title parts, as in pipeline/mentions.py: "Chanty vs. Slack | ClickUp" is "Chanty vs. Slack" and "ClickUp".
+const TITLE_PARTS = /\s+[|·–—-]\s+|\|/
+
+/** Whether every "vs" in a page's title parts and address path sits next to one of the publisher's names. */
+function vsNames(url: string, title: string, names: string[]): boolean {
+  const path = url.replace(/^https?:\/\/[^/]+/, "")
+  const squashed = names.map(squash).filter(Boolean)
+  return [path, ...title.split(TITLE_PARTS)]
+    .filter(part => VS.test(part))
+    .every(part => squashed.some(name => squash(part).includes(name)))
 }
 
 /** Two companies in the order of a pair page: by name, whatever the case (folk before HubSpot). */
