@@ -143,6 +143,32 @@ Checked by hand on 400 random compare pages: 1 of 429 matches was wrong (99.8%),
 rivals named in an address, title or list heading were found. The misses are entries written in prose ("Best for
 infographics - Venngage") and products not in `product_names`.
 
+### Head to head
+
+Two companies that write about each other get a page of their own, `/<domain>/vs/<domain>` (`/lucid.co/vs/miro.com`):
+each one's compare pages about the other, side by side.
+
+- **Which pages:** a compare page counts for the pair when it compares its publisher with that one company: it is aimed
+  at that company alone, and every "vs" in its title or address names the publisher. ClickUp's "Airtable vs Notion"
+  (aimed at Airtable too) and "Slack vs Discord" (Slack against something else) count on the company page under
+  "Everyone against", but not on ClickUp vs Notion or ClickUp vs Slack. "Slack alternatives" pages have no "vs" and
+  count.
+- **Which pairs:** at least 3 compare pages between them, as for ranking a company, or at least one page each way.
+  Below that, a pair page would be one vendor page with nothing to set it against.
+- **One page per pair:** the companies are in alphabetical order; the other order (`/miro.com/vs/lucid.co`)
+  redirects.
+- **The verdict** compares each side's red flags per page. A gap of 1 or more says which one writes about the other
+  more fairly; a smaller gap isn't called, because with one to three pages a side it is noise. Otherwise both are
+  fair (1 red flag per page or fewer each), neither is, or they write about each other about as fairly. "Fair" on a
+  pair page is about those pages only: a company is a fair player only across 3 or more of all its compare pages.
+- **"Admits something it can't do"** is question 3 ("Admits no weakness") read the other way round. It is about the
+  publisher's own product, so it holds whichever rival a page is about; question 2 isn't used there, because an
+  "alternatives" page may say when another tool, not the pair's other company, is the better choice. Unclear answers
+  are counted as neither ("doesn't clearly admit").
+- **"n of them with exactly the same red flags"** appears when a side has 10 pages or more and at least half give the
+  same answers, including a red flag: pages made from one template.
+- **We score the pages, not the products:** a pair page never says which tool is better.
+
 ## How reliable is it
 
 Every methodology version is tested against labeled pages before it scores anything. The full log, failures
