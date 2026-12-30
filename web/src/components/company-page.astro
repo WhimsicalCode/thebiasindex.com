@@ -115,6 +115,14 @@ const ANSWER = {
         <div>
           <p>{found}</p>
           {total && <p class="muted">{total}</p>}
+          {
+            scored.length > 0 && (
+              <p class="muted">
+                Scores are our reading of each page by five <a href={href("/methodology")}>published questions</a>, not
+                statements of fact. Think we got one wrong? <a href={`${REPO_URL}/issues/new`}>Open an issue</a>.
+              </p>
+            )
+          }
         </div>
       </div>
 
