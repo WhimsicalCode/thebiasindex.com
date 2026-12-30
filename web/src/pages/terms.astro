@@ -1,0 +1,91 @@
+---
+// /terms: short terms of use. The license is the repository's (LICENSE, MIT); governing law and disputes follow
+// whimsical.com/terms, by reference, so the two never disagree.
+import BaseLayout from "@/layouts/base-layout.astro"
+import { href } from "@/lib/deploy"
+import { REPO_URL } from "@/lib/site"
+
+const UPDATED = "December 30, 2026"
+---
+
+<BaseLayout
+  title="Terms of use · The Bias Index"
+  description="The terms for using thebiasindex.com: what a score is, reusing the data, no warranty, and how disputes are handled."
+>
+  <main>
+    <section class="wrap">
+      <div class="doc-title stacked">
+        <h1 class="display h1">Terms of use</h1>
+        <p>
+          You can read, share and reuse the scores and data. A score is our reading of a public page by a published
+          method, not a statement of fact about a company. Updated {UPDATED}.
+        </p>
+      </div>
+      <article class="prose">
+        <h2>Who we are</h2>
+        <p>
+          thebiasindex.com is run by Whimsical, Inc., 1630 Welton Street, 7th Floor, Denver, Colorado 80202, USA
+          (“Whimsical”, “we”). By using the site, you agree to these terms. If you don’t agree, please don’t use it.
+        </p>
+
+        <h2>What a score is</h2>
+        <p>
+          Each score is our reading of a public comparison page as it was on the date shown, made with the
+          <a href={href("/methodology")}>published method</a>: five yes/no questions, answered by an AI classifier. A
+          score is an opinion about how one-sided a page is. It isn’t a statement of fact about a company or its products,
+          and it isn’t advice. Whimsical makes a product these pages compare, and scores its own pages by the same rules.
+        </p>
+        <p>
+          If you think we read a page wrongly, email <a href="mailto:help@whimsical.com">help@whimsical.com</a> with the
+          page’s address, and we’ll check it.
+        </p>
+
+        <h2>Reusing the content</h2>
+        <ul>
+          <li>
+            The code, method, benchmark labels and data are under the <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT
+            License</a>.
+          </li>
+          <li>The pages we score belong to their publishers. We link to them; we don’t republish them.</li>
+          <li>
+            Company and product names are trademarks of their owners. The Bias Index isn’t affiliated with or endorsed by
+            them.
+          </li>
+        </ul>
+
+        <h2>No warranty</h2>
+        <p>
+          The site and its content are provided “as is” and “as available”, without warranties of any kind, express or
+          implied, including accuracy, completeness, merchantability, fitness for a particular purpose and
+          non-infringement. We may change or remove the site, or any part of it, at any time.
+        </p>
+
+        <h2>Limitation of liability</h2>
+        <p>
+          To the extent the law allows, Whimsical isn’t liable for any indirect, incidental, special or consequential
+          damages, or for lost profits or data, arising from your use of the site or its content, and its total
+          liability for any claim about the site is limited to US$100. Nothing in these terms limits liability, or rights
+          you have as a consumer, that the law doesn’t allow to be limited.
+        </p>
+
+        <h2>Governing law and disputes</h2>
+        <p>
+          These terms are governed by the laws of the State of Delaware, USA, without regard to its conflict-of-law
+          rules. Any dispute arising from the site or these terms is resolved as set out in the “Jurisdiction and
+          Applicable Law” and “Arbitration Agreement” sections of
+          <a href="https://whimsical.com/terms">Whimsical’s Terms of Service</a>, which apply to this site as if they
+          were written here.
+        </p>
+
+        <h2>Changes</h2>
+        <p>We may update these terms. The new version applies from the date at the top of this page.</p>
+
+        <h2>Contact</h2>
+        <p>
+          <a href="mailto:help@whimsical.com">help@whimsical.com</a>, or Whimsical, Inc., 1630 Welton Street, 7th Floor,
+          Denver, Colorado 80202, USA.
+        </p>
+      </article>
+    </section>
+  </main>
+</BaseLayout>

@@ -4,7 +4,7 @@ import { PAGE_SIZE } from "@/components/company-page.astro"
 import { companies, companyPath, latestRun, pairPath, pairs } from "@/lib/db"
 import { absoluteUrl } from "@/lib/deploy"
 
-const PAGES = ["/", "/companies", "/methodology", "/about", "/colophon", "/bot"]
+const PAGES = ["/", "/companies", "/methodology", "/about", "/colophon", "/bot", "/privacy", "/terms"]
 
 export const GET: APIRoute = () => {
   // Every page is rebuilt from the latest weekly run.
