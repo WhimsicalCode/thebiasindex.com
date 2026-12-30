@@ -292,7 +292,7 @@ export function pairSummaryOf(pair: Pair): string {
 /** How the pages are scored, that the products aren't, and that Whimsical made the index when it is one side. */
 export function pairNoteOf(pair: Pair): string {
   const maker = [pair.a, pair.b].find(c => c.slug === MADE_BY)
-  return `Each page is scored on five yes/no questions; every yes is a red flag. We score the pages, not the products.${maker ? ` ${maker.company} made The Bias Index and is scored by the same rules.` : ""}`
+  return `Each page is scored on five yes/no questions; every yes is a red flag. We score the pages, not the products, and a score is our reading, not a statement of fact.${maker ? ` ${maker.company} made The Bias Index and is scored by the same rules.` : ""}`
 }
 
 /** How many pages give the most common five answers, when a side has many pages (10 or more), most of them give
